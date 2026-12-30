@@ -1,0 +1,323 @@
+{
+  "categories": [
+    {
+      "id": "china",
+      "name": "国内要闻",
+      "short_name": "国内",
+      "emoji": "🇨🇳",
+      "description": "中国时政、宏观政策、经济数据与重要社会民生动态",
+      "target_count": 5,
+      "max_candidates": 40,
+      "feeds": [
+        {
+          "name": "中新网·国内",
+          "url": "https://www.chinanews.com.cn/rss/china.xml",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "中新网·滚动",
+          "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "联合早报·中国",
+          "url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "中国要闻聚合",
+          "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "南华早报·中国",
+          "url": "https://www.scmp.com/rss/4/feed",
+          "lang": "en",
+          "max_items": 12
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "国际局势",
+      "short_name": "国际",
+      "emoji": "🌍",
+      "description": "全球地缘政治、外交关系与重大国际突发事件",
+      "target_count": 5,
+      "max_candidates": 40,
+      "feeds": [
+        {
+          "name": "路透社",
+          "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com&hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "max_items": 16
+        },
+        {
+          "name": "纽约时报中文",
+          "url": "https://cn.nytimes.com/rss/",
+          "lang": "zh",
+          "max_items": 12
+        },
+        {
+          "name": "英国广播公司·中文",
+          "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "lang": "zh",
+          "max_items": 12
+        },
+        {
+          "name": "英国广播公司·国际",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "lang": "en",
+          "max_items": 14
+        },
+        {
+          "name": "纽约时报·国际",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "英国卫报",
+          "url": "https://www.theguardian.com/world/rss",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "美国公共电台",
+          "url": "https://feeds.npr.org/1004/rss.xml",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml",
+          "lang": "en",
+          "max_items": 10
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿",
+      "short_name": "AI 前沿",
+      "emoji": "🤖",
+      "description": "大模型发布、AI 智能体、算力芯片、开源生态、行业融资与监管重磅（加量精选）",
+      "target_count": 10,
+      "max_candidates": 68,
+      "feeds": [
+        {
+          "name": "量子位",
+          "url": "https://www.qbitai.com/feed",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "中文AI资讯",
+          "url": "https://news.google.com/rss/search?q=when:24h+(%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD+OR+%E5%A4%A7%E6%A8%A1%E5%9E%8B+OR+DeepSeek+OR+OpenAI+OR+AI%E8%8A%AF%E7%89%87)&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "lang": "zh",
+          "max_items": 15
+        },
+        {
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/feed",
+          "lang": "zh",
+          "max_items": 10
+        },
+        {
+          "name": "AI深度快讯",
+          "url": "https://the-decoder.com/feed/",
+          "lang": "en",
+          "max_items": 14
+        },
+        {
+          "name": "硅谷AI创投",
+          "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+          "lang": "en",
+          "max_items": 14
+        },
+        {
+          "name": "全球AI聚合",
+          "url": "https://news.google.com/rss/search?q=when:24h+(AI+OR+OpenAI+OR+Anthropic+OR+Gemini+OR+Nvidia+OR+LLM)&hl=en-US&gl=US&ceid=US:en",
+          "lang": "en",
+          "max_items": 16
+        },
+        {
+          "name": "前沿科技AI",
+          "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "AI开源前沿",
+          "url": "https://www.marktechpost.com/feed/",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "麻省理工科技评论",
+          "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "连线·AI",
+          "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "谷歌AI官博",
+          "url": "https://blog.google/technology/ai/rss/",
+          "lang": "en",
+          "max_items": 8
+        },
+        {
+          "name": "OpenAI官博",
+          "url": "https://openai.com/news/rss.xml",
+          "lang": "en",
+          "max_items": 8
+        },
+        {
+          "name": "开源模型官博",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "lang": "en",
+          "max_items": 8
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "科技动态",
+      "short_name": "科技",
+      "emoji": "💻",
+      "description": "全球科技巨头、半导体硬件、互联网平台与消费电子",
+      "target_count": 5,
+      "max_candidates": 40,
+      "feeds": [
+        {
+          "name": "彭博科技",
+          "url": "https://feeds.bloomberg.com/technology/news.rss",
+          "lang": "en",
+          "max_items": 14
+        },
+        {
+          "name": "纽约时报·科技",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "硅谷创投网",
+          "url": "https://techcrunch.com/feed/",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "前沿科技网",
+          "url": "https://www.theverge.com/rss/index.xml",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "深度技术网",
+          "url": "https://feeds.arstechnica.com/arstechnica/index",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "硅谷极客热榜",
+          "url": "https://hnrss.org/frontpage?points=150",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/rss/",
+          "lang": "zh",
+          "max_items": 10
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "全球财经",
+      "short_name": "财经外媒",
+      "emoji": "💹",
+      "description": "宏观经济、央行利率、全球股市债市、大宗商品与企业财报（权威外媒全中文编译）",
+      "target_count": 6,
+      "max_candidates": 44,
+      "feeds": [
+        {
+          "name": "金融时报中文",
+          "url": "https://www.ftchinese.com/rss/feed",
+          "lang": "zh",
+          "max_items": 12
+        },
+        {
+          "name": "彭博市场",
+          "url": "https://feeds.bloomberg.com/markets/news.rss",
+          "lang": "en",
+          "max_items": 15
+        },
+        {
+          "name": "彭博经济",
+          "url": "https://feeds.bloomberg.com/economics/news.rss",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "金融时报·市场",
+          "url": "https://www.ft.com/markets?format=rss",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/rss/home",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "华尔街日报·市场",
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "华尔街日报·商业",
+          "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "美媒财经头条",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "美媒财经",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+          "lang": "en",
+          "max_items": 10
+        },
+        {
+          "name": "市场观察",
+          "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+          "lang": "en",
+          "max_items": 12
+        },
+        {
+          "name": "英国广播公司·财经",
+          "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+          "lang": "en",
+          "max_items": 10
+        }
+      ]
+    }
+  ]
+}

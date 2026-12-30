@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-30",
+  "date_display": "12月30日 周三",
+  "covered_date": "12月29日",
+  "generated_at": "2026-12-30 17:53 北京时间",
+  "model": "本地预览（未启用 AI）",
+  "ai_enabled": false,
+  "total_candidates": 228,
+  "total_selected": 31,
+  "editor_note": "当前为本地无 Key 预览模式：已优先展示中文源；配置免费 Gemini API Key 后，所有外媒新闻都会自动完整译写为 100% 简体中文早报。",
+  "highlights": [
+    "国内：广东省能源集团原纪委书记李辉被开除党籍和公职",
+    "国际：「極度失望」還是「充滿期待」：美國民眾如何看待轟炸古巴？",
+    "AI 前沿：边看、边听、边说，还能边干活，实时交互 AI 又有了新玩法｜实测面壁",
+    "科技：洛斐小顺青春 2 三模矮轴机械键盘国行发售：84 键款 399 元、",
+    "财经外媒：国旗与黑猫：拉脱维亚的地缘文化观察手记"
+  ],
+  "categories": [
+    {
+      "id": "china",
+      "name": "国内要闻",
+      "short_name": "国内",
+      "emoji": "🇨🇳",
+      "description": "中国时政、宏观政策、经济数据与重要社会民生动态",
+      "items": [
+        {
+          "id": "CH001",
+          "title": "广东省能源集团原纪委书记李辉被开除党籍和公职",
+          "summary": "中新网广州12月30日电 (记者 程景伟)据广东省纪委监委“南粤清风网”30日消息，经中共广东省委批准，广东省纪委监委对广东省纪委监委驻省能源集团有限公司纪检监察组原组长，省能源集团有限公司原党委委员、纪委书记李辉严重违纪违法问题进行了立案审查调查。",
+          "tags": [
+            "中新网·滚动"
+          ],
+          "source": "中新网·滚动",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757409.shtml",
+          "published_at": "2026-12-30 17:36",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "CH002",
+          "title": "国务院任免国家工作人员",
+          "summary": "中新网12月30日电 据人力资源和社会保障部网站消息，12月30日，国务院任免国家工作人员。",
+          "tags": [
+            "中新网·国内"
+          ],
+          "source": "中新网·国内",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757404.shtml",
+          "published_at": "2026-12-30 17:21",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "CH003",
+          "title": "谭秦东离世后 鸿茅药酒官网疑似遭黑客攻击",
+          "summary": "曾因发文质疑中国知名药品鸿茅药酒而遭跨省抓捕的谭秦东离世后，鸿茅药酒官网疑遭黑客攻击，原有网页内容被替换成一篇悼念谭秦东的贴文，随后网站无法正常访问。 综合观察者网、南都湾财社等报道，鸿茅药酒官网页面星期三（12月30日）出现一篇题为《鸿茅药酒，你们欠谭秦东一条命》的贴文，文中还提及凉城警方，要求相关方面给谭秦东一个说法。 媒体查询企业备案信息后确认，涉事网站域名的主体单位为内蒙古鸿茅药业有限责任公司。 不过，目前尚无官方信息证实网站遭黑客攻击。 谭秦东的妻子刘璇星期二（29日）发布讣告说，谭秦东因病于星期一（28日）上午离世，终年47岁。 谭秦东曾是一名医生。2017年12月，他在网络上发表题为《中国神酒鸿毛药酒，来自天堂的毒药》的文章，质疑鸿茅药酒的宣传及其对老年人的健康影响。2018年1月，内蒙古凉城警…",
+          "tags": [
+            "联合早报·中国"
+          ],
+          "source": "联合早报·中国",
+          "url": "https://www.zaobao.com.sg/news/china/story20261230-10225574",
+          "published_at": "2026-12-30 16:50",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "CH005",
+          "title": "新疆“90后”新农人在戈壁滩上种出“科技菜”",
+          "summary": "中新网新疆库车12月30日电 (克德尔娅·艾买提 黄名伟)寒冬时节，走进新疆库车市甬库同心村智慧农业植物工厂，一株株水培蔬菜在立体栽培架上蓬勃生长，绿意盎然。“90后”新农人李松松是这里的负责人。",
+          "tags": [
+            "中新网·滚动"
+          ],
+          "source": "中新网·滚动",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-30/10757407.shtml",
+          "published_at": "2026-12-30 17:35",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "CH006",
+          "title": "成果转化，不只是个“技术活”",
+          "summary": "【创新路上好政策】",
+          "tags": [
+            "中新网·国内"
+          ],
+          "source": "中新网·国内",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-30/10757354.shtml",
+          "published_at": "2026-12-30 17:06",
+          "orig_lang": "zh"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "国际局势",
+      "short_name": "国际",
+      "emoji": "🌍",
+      "description": "全球地缘政治、外交关系与重大国际突发事件",
+      "items": [
+        {
+          "id": "WO043",
+          "title": "「極度失望」還是「充滿期待」：美國民眾如何看待轟炸古巴？",
+          "summary": "部分美國民眾歡迎這次軍事行動，但也有人擔心，美國可能因此捲入另一場衝突。",
+          "tags": [
+            "英国广播公司·中"
+          ],
+          "source": "英国广播公司·中文",
+          "url": "https://www.bbc.com/zhongwen/articles/ck4ggpy2zp71o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30 17:40",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "WO048",
+          "title": "习近平党内清洗给中国带来日益严重的风险",
+          "summary": "清洗行动扼杀了基层官员的独立思考和主动性。习近平所灌输的恐惧文化也使潜在的继任者难以建立在他卸任后有效执政所需的地位和人脉。 Maxim Shemetov/Reuters",
+          "tags": [
+            "纽约时报中文"
+          ],
+          "source": "纽约时报中文",
+          "url": "https://cn.nytimes.com/opinion/20261230/china-purges-xi-jinping/?utm_source=RSS",
+          "published_at": "2026-12-30 12:02",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "WO051",
+          "title": "譚秦東去世：鴻茅藥酒舊案再引中國網民悼念與反思",
+          "summary": "譚秦東離世引起中國社會廣泛關注，不少人感到婉惜，網民亦湧入曾涉事的鴻茅藥酒的電商平台評論區留言，當年警方跨省抓捕一事再次被重新討論。",
+          "tags": [
+            "英国广播公司·中"
+          ],
+          "source": "英国广播公司·中文",
+          "url": "https://www.bbc.com/zhongwen/articles/c6y883zynr5lo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30 17:24",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "WO056",
+          "title": "梁杰财悲剧发生后，被放大的网络对立与重现的社区裂痕",
+          "summary": "梁杰财的遇害在纽约及网络上点燃了围绕种族的充满恶意的讨论，也撕开了美国黑人与亚裔社区之间的裂痕。这两个社区有着悠久的团结历史，但也有着持续数十年的摩擦史。 Ahmed Gaber for The New York Times 中国移民梁杰财遇害引发了大量同情，但也引来恶意评论。",
+          "tags": [
+            "纽约时报中文"
+          ],
+          "source": "纽约时报中文",
+          "url": "https://cn.nytimes.com/usa/20261230/subway-killing-response-online-in-person/?utm_source=RSS",
+          "published_at": "2026-12-30 11:16",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "WO059",
+          "title": "美國突襲委內瑞拉經驗為何難以沿用到古巴？",
+          "summary": "美國向古巴開火，引發委內瑞拉似曾相識感。但古巴缺乏合適替代領導人、體制高度凝聚且反對派難以整合等，白宮因此難以複製對委內瑞拉的行動。",
+          "tags": [
+            "英国广播公司·中"
+          ],
+          "source": "英国广播公司·中文",
+          "url": "https://www.bbc.com/zhongwen/articles/cqx22g63dpl4o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30 16:37",
+          "orig_lang": "zh"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 前沿",
+      "short_name": "AI 前沿",
+      "emoji": "🤖",
+      "description": "大模型发布、AI 智能体、算力芯片、开源生态、行业融资与监管重磅（加量精选）",
+      "items": [
+        {
+          "id": "AI081",
+          "title": "边看、边听、边说，还能边干活，实时交互 AI 又有了新玩法｜实测面壁智能 MiniCPM-o 5.5",
+          "summary": "国产实时交互 AI 又进化了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+          "tags": [
+            "爱范儿"
+          ],
+          "source": "爱范儿",
+          "url": "https://www.ifanr.com/1705424?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-30 17:41",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI083",
+          "title": "AI在烟火气里“上岗”：大模型落地民生经济",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "21财经"
+          ],
+          "source": "21财经",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUp0ZGh2ajl4VmYzaG5xdFQ1QnlPMzdHc084Qm1ReWRsRGxob2FtaGo1Sm9vRUlIZVFQS2dHVWR2Z0lMVXQ0cGJTMXg5QkJ3bnpOSUVMS2lMeDVYSVI3TWFBMG1UWE82UWtIeTZRSFB2VzZlUENVd21Vd3cwYWR1anp2U2xISkp2QWl4RQ?oc=5",
+          "published_at": "2026-12-30 17:37",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI084",
+          "title": "【中新画报】杭州：让人工智能走进“烟火日常”",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "中国新闻网"
+          ],
+          "source": "中国新闻网",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xZGVBUV9ackw3OGIwekxGZWFVN25pWU1zQnpFN3ZwTWZpQlRtMmZ3V0FyQzN0VUFUX0YydGViUGRCZUlQSVN5emZDaG10YWVKcEdaUGdoY2tOTF93a21aTFltS0VOcUVBQ3JOSFkxZzA?oc=5",
+          "published_at": "2026-12-30 17:31",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI085",
+          "title": "江西发布首批“人工智能+”场景清单",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "央视网"
+          ],
+          "source": "央视网",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5NR3hlSGlIbWdGbWljWUppQUJWSzBIczBfWVlpNTBkV3hnWU93NVNEd1JRc1FCQVRTY0NRelhlVDlLS2NxY1Q5bkFpLWhHSXpwUlBkczRxcFFIeUlwSDFXQ0hzZVJpeEl1S19PLUh2RjdQWGMxWG1zSGpB?oc=5",
+          "published_at": "2026-12-30 16:58",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI087",
+          "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%",
+          "summary": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+          "tags": [
+            "量子位"
+          ],
+          "source": "量子位",
+          "url": "https://www.qbitai.com/2026/12/520106.html",
+          "published_at": "2026-12-30 16:09",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI088",
+          "title": "英伟达股价明年还会翻倍？分析师：仍是AI芯片首选股 博通与之完美互补！",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "东方财富"
+          ],
+          "source": "东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBJQnNpZzYwNFZtNzdJdVdONmpJbXhSbjRaNmxaTEN5THBMd1J4QWpnRVpxakp0WHZ4dW9hbVAwVFotWXY0dElpOUR3VGlJMGVsOVdMM3dzQ2pLaXRqNFF5QS05NmtRZw?oc=5",
+          "published_at": "2026-12-30 15:53",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI089",
+          "title": "OpenAI研究员翁家翌用Coding Agent生成365字节纯Python代码，仿真完成灵巧手转笔成功率达89.2%",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "虎嗅网"
+          ],
+          "source": "虎嗅网",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBKQUwzRjdpcFRPZTRmY0NOZjBwTWZDUlV1RXNzYXJRMzBZY2FSWWNYS3JuaTZFM1FzMGFHalJOQ08yM0llTmZaMzlORndBaGR5Rm5fN09SM1plR3pG?oc=5",
+          "published_at": "2026-12-30 13:55",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI090",
+          "title": "谷歌两款Gemini 4模型代码被窃取 大模型哪些数据被偷最危险？",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "财新"
+          ],
+          "source": "财新",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DQTMtLXVPSDlaYUU0RENHVUFDODB5NFl0dXhPZjdKNUU0M21neWZKa1NkRVkzT284NnhqT05ZMEoyTy1NMEtSN3Vrd3NfTnJaTmdweWZ6eFBrWTYyVFBFM1NTdEpaQ3c?oc=5",
+          "published_at": "2026-12-30 13:44",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI091",
+          "title": "史无前例，SpaceX马斯克、OpenAI奥尔特曼、Anthropic阿莫代伊、Meta扎克伯格",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "中新经纬"
+          ],
+          "source": "中新经纬",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51WWpiNVZ1OFFVd1RTcXhrSmtkd0J6Y3BydG9nbWEyUUZ5c3dOcVdSckUtNlgwaEU5TmpkVVpBQTRsWnpNdDIyZ0dTcGR2dUtLeW5BZHRXajVnUjc5ZU1kaUpHMzBBbWc?oc=5",
+          "published_at": "2026-12-30 12:45",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "AI092",
+          "title": "人工智能法草案初审，拟建立分级分类治理机制",
+          "summary": "点击右下角「原文」查看完整报道。",
+          "tags": [
+            "新京报"
+          ],
+          "source": "新京报",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE13Nlcyb0VWVVdCNFBjQW56dUpSY0NyeENXVzRjSUZZbTJYY0c5NHRqUjhEMnVjaC1VWFViTDVwMmJwb2xIdDJIOHd4STJzNUVhOG43VkNJWmFSU1dDc3VzbHRtMGE?oc=5",
+          "published_at": "2026-12-30 12:27",
+          "orig_lang": "zh"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "科技动态",
+      "short_name": "科技",
+      "emoji": "💻",
+      "description": "全球科技巨头、半导体硬件、互联网平台与消费电子",
+      "items": [
+        {
+          "id": "TE145",
+          "title": "洛斐小顺青春 2 三模矮轴机械键盘国行发售：84 键款 399 元、100 键款 499 元",
+          "summary": "IT之家 12 月 30 日消息，洛斐 (Lofree) 此前发布的小顺青春 2 (Flow Lite 2) 三模矮轴机械键盘已于昨日开启国行渠道销售，84 键（75% 配列）到手价 399 元、100 键（96% 配列）到手价 499 元。 小顺青春 2 拥有流线型 ABS 外壳， 厚度 22mm ，支持 2° / 8° 两档倾角调节。其 右上角集成 mini 状态屏和音量滚轮 ；内部采用 Gasket 结构，集成 1.2mm 开槽 PCB、夹心棉、底棉，内置 800hr 续航 3000mAh 电池。 该系列键盘原装的凯华 Echo 矮轴为线性手感，采用全 POM 材质，拥有透明上盖，触发力度 45±10gf，触发行程 1.2±0.3mm、总行程 2.8±0.25mm，可提供更为清晰的触觉反馈；配套 PBT…",
+          "tags": [
+            "IT之家"
+          ],
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/049/952.htm",
+          "published_at": "2026-12-30 17:45",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "TE151",
+          "title": "京东上线 2026 年国补倒计时“这次真没了”，部分地区已无手机补贴领取入口",
+          "summary": "IT之家 12 月 30 日消息，国家发展改革委、财政部昨日发布《关于 2027 年实施大规模设备更新和消费品以旧换新政策的通知》，明确 2027 年消费品以旧换新将重点支持新能源汽车、家庭安全节能适老化改造、家庭清洁机器人购置等领域， 手机、平板等数码产品不再列入全国统一补贴范围 。 政策发布后，电商平台陆续调整补贴商品。IT之家注意到，在京东“国家补贴”功能页面， 部分地区上线了国补倒计时“这次真没了” ；部分地区只能看到大家电和智能家居补贴领取入口，没有看到手机入口；还有部分地区仍有国补手机产品推荐。 另外，小米通讯技术有限公司产品行销总监马志宇也在今天发文表示， 27 年国补尘埃落定，线上渠道到今天已经下线不少，这两天线下国补还有机会 。 2026 年数码家电政府补贴持续进行中，IT 之家为大家汇总国…",
+          "tags": [
+            "IT之家"
+          ],
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/049/951.htm",
+          "published_at": "2026-12-30 17:45",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "TE156",
+          "title": "玩家切割 XBOX Series S 主板自制掌上主机，原生玩《GTA 6》续航 1 小时",
+          "summary": "IT之家 12 月 30 日消息，据外媒 Game Rant 于美国东部时间 12 月 30 日报道，一位游戏玩家公布了一个极其惊艳的硬件改装作品 —— 他将一台 XBOX Series S 主机成功改造为了掌上游戏机。 与市面上挂着 XBOX 品牌的掌上 PC 不同，这台改装机保留了大量原装 XBOX Series S 硬件并具备相同性能，甚至能原生运行《侠盗猎车手 6》（GTA 6）。 网名为 wewillmakeitnow 的玩家在 Reddit 的 r/Handhelds 板块分享了这一成品项目，这台小型设备采用了原装 XBOX Series S 主板，经由该玩家切割、移除非必要组件并重新修复而成。 完成主板瘦身后，他将其塞进了一套尺寸小得多的定制掌机外壳中，并加入了多项现代掌机配置，包括一块 7 英…",
+          "tags": [
+            "IT之家"
+          ],
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/049/938.htm",
+          "published_at": "2026-12-30 17:41",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "TE162",
+          "title": "消息称小米与徕卡持续深度合作，其它头部手机厂商在研究类似“传奇一瞬”方案",
+          "summary": "IT之家 12 月 30 日消息，博主 @数码闲聊站 今日发文称，小米与徕卡持续深度合作，除了直出光学味儿，AI 影像大模型也是发力方向。 传奇一瞬的用户口碑很好， 听说其它头部手机厂商也在研究类似的方案了 。 IT之家注：“徕卡一瞬”是小米与徕卡合作开发的一项专属摄影模式，随小米 17 Ultra 徕卡版推出。 今年 9 月， “传奇一瞬”功能由小米 18 Pro 系列手机首发 ，基于数百万张相机作品训练的端到端影像大模型，号称成像质感媲美专业相机， 随后在 12 月首次下放到小米 18 标准版中 。 据小米介绍，“传奇一瞬”支持相机级景深虚化，通过大模型算法，还原真实光学层次感，以最接近光学法则的效果实现模糊虚化。同时原片数据可在相册上传云端无损处理。 相关阅读： 《 小米相机 App「传奇一瞬」与「调色…",
+          "tags": [
+            "IT之家"
+          ],
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/049/920.htm",
+          "published_at": "2026-12-30 17:32",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "TE169",
+          "title": "机械革命暗示 CES 2027 新品搭载 44 线程 AMD \"Medusa Point\" 处理器",
+          "summary": "IT之家 12 月 30 日消息，机械革命 (Mechrevo) 今日再度发布 CES 2027 展前预告：蛇发女妖手捧 44 个芯片组成的矩阵。 结合芯片制造商的产品规划来看， 这里暗示的应该是 22 核心 44 线程的 AMD 旗舰 \"Medusa Point\" 处理器 。 该处理器预计被称为 AMD 锐龙 AI 9 590HX，由 4× Zen6 + 4× Zen6c + 2× Zen6 LP 的 N3P 工艺主芯片和外挂的一颗 N2P 工艺 12 核心 Zen 6 CCD 组成，此外其主芯片集成 8CU 新架构核显。 考虑到其庞大的核心数量， 此处理器不太可能用于一般核显本 。机械革命的 22 核 \"Medusa Point\" 产品大概率属于游戏本范畴。",
+          "tags": [
+            "IT之家"
+          ],
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/049/916.htm",
+          "published_at": "2026-12-30 17:31",
+          "orig_lang": "zh"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "全球财经",
+      "short_name": "财经外媒",
+      "emoji": "💹",
+      "description": "宏观经济、央行利率、全球股市债市、大宗商品与企业财报（权威外媒全中文编译）",
+      "items": [
+        {
+          "id": "FI194",
+          "title": "国旗与黑猫：拉脱维亚的地缘文化观察手记",
+          "summary": "勾尧：这个国家经历了帝国的野心、贸易的兴衰与大国之间的反复拉锯。可生活在这片土地的人们，却保留着一种活在当下的鲜活生命力：唱歌、跳舞、恋爱、做生意，讲信用，也不吝于表达不满。",
+          "tags": [
+            "金融时报中文"
+          ],
+          "source": "金融时报中文",
+          "url": "https://www.ftchinese.com/story/5a69b22a-437c-45f4-8e68-7b6d5c7a60bd",
+          "published_at": "2026-12-30 00:00",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "FI203",
+          "title": "地方选举后台湾政治三大焦点",
+          "summary": "林原：台湾地方选举结束不久，“政治余震”并未完全平息，这涉及县市首长选举、选后党内检讨与人事变动，以及立委补选。",
+          "tags": [
+            "金融时报中文"
+          ],
+          "source": "金融时报中文",
+          "url": "https://www.ftchinese.com/story/ab322b4e-2de1-49b8-aae8-1caf62a0b498",
+          "published_at": "2026-12-30 00:00",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "FI213",
+          "title": "印日数字技术伙伴关系深化将推动东亚数字秩序重塑",
+          "summary": "王英良：日印技术伙伴关系，本质上是中等技术大国之间一场面向未来的分工试验，它扎根产业利益，借地缘政治分化与竞争大势提速，却始终受制于本土配套短板、规则理念差异和大国博弈等多重约束。",
+          "tags": [
+            "金融时报中文"
+          ],
+          "source": "金融时报中文",
+          "url": "https://www.ftchinese.com/story/5e00e458-58d7-4d24-adf8-da0afa64e799",
+          "published_at": "2026-12-30 00:00",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "FI223",
+          "title": "加密货币：共识的确立与信任的瓦解",
+          "summary": "田园、金涛：本轮数字资产暴跌，市场跌掉的不是一把被撬开的锁，而是对这把锁还能用多久的信心。密码能守多久？结论由谁检验，后果又由谁承担？",
+          "tags": [
+            "金融时报中文"
+          ],
+          "source": "金融时报中文",
+          "url": "https://www.ftchinese.com/story/22da297b-8f2f-42b3-9671-9901f76070b7",
+          "published_at": "2026-12-30 00:00",
+          "orig_lang": "zh"
+        },
+        {
+          "id": "FI185",
+          "title": "【待AI译写】Indonesia Brokerage CEO Detained in Widening Crackdown on Stock Manipulation",
+          "summary": "（本条为英文外媒原稿，当前为本地无 Key 预览模式；配置免费 Gemini Key 并运行后，将自动完整译写为 100% 简体中文深度摘要。）",
+          "tags": [
+            "彭博市场"
+          ],
+          "source": "彭博市场",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-30/indonesia-brokerage-ceo-detained-in-widening-crackdown-on-stock-manipulation",
+          "published_at": "2026-12-30 17:45",
+          "orig_lang": "en"
+        },
+        {
+          "id": "FI186",
+          "title": "【待AI译写】Russia hits Ukraine’s power and water supply hours before two-day ceasefire",
+          "summary": "（本条为英文外媒原稿，当前为本地无 Key 预览模式；配置免费 Gemini Key 并运行后，将自动完整译写为 100% 简体中文深度摘要。）",
+          "tags": [
+            "金融时报"
+          ],
+          "source": "金融时报",
+          "url": "https://www.ft.com/content/dbae4c55-6e23-4605-9f81-a8155e555f5e",
+          "published_at": "2026-12-30 17:39",
+          "orig_lang": "en"
+        }
+      ]
+    }
+  ]
+}

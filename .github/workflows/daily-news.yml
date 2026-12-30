@@ -1,0 +1,88 @@
+name: Daily News Briefing (08:00 BJT)
+
+on:
+  schedule:
+    # UTC 23:40 = 北京时间 07:40（预留 GitHub Actions 整点队列缓冲，约 07:50~08:00 推送到 iPhone）
+    - cron: "40 23 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "回溯小时数（默认 28 小时，覆盖昨日全天及隔夜外媒）"
+        required: false
+        default: "28"
+      skip_push:
+        description: "仅更新网页，不发送 Bark 推送"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "daily-news-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-deploy-notify:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch news, summarize with Gemini & render site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          HOURS="${{ inputs.hours || '28' }}"
+          python -m src.main --skip-push --hours "$HOURS"
+
+      - name: Commit updated briefing & archive to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No changes in docs/ to commit."
+          else
+            DATE_BJT=$(TZ="Asia/Shanghai" date +"%Y-%m-%d")
+            git commit -m "chore(briefing): update daily news for ${DATE_BJT}"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Wait briefly for CDN propagation & send iPhone Bark push
+        if: ${{ inputs.skip_push != true }}
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          BRIEFING_BASE_URL: ${{ vars.BRIEFING_BASE_URL || steps.deployment.outputs.page_url }}
+        run: |
+          sleep 5
+          python -m src.main --notify-only
