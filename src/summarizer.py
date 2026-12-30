@@ -20,10 +20,11 @@ GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 # Prioritized free-tier friendly Flash models (auto-discovers newer models if deprecated)
 DEFAULT_MODEL_CANDIDATES = [
-    "gemini-3.8-flash",
+    "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.8-flash",
 ]
 
 RESPONSE_SCHEMA: dict[str, Any] = {
@@ -83,12 +84,20 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 
-def _http_json(url: str, payload: dict[str, Any] | None = None, timeout: int = 120) -> dict[str, Any]:
+def _http_json(
+    url: str,
+    payload: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: int = 120,
+) -> dict[str, Any]:
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
+    req_headers = dict(headers or {})
+    if data is not None:
+        req_headers.setdefault("Content-Type", "application/json")
     req = urllib.request.Request(
         url,
         data=data,
-        headers={"Content-Type": "application/json"} if data is not None else {},
+        headers=req_headers,
         method="POST" if data is not None else "GET",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -97,9 +106,9 @@ def _http_json(url: str, payload: dict[str, Any] | None = None, timeout: int = 1
 
 def _discover_flash_models(api_key: str) -> list[str]:
     """Query Gemini API for available Flash models as a future-proof fallback."""
-    url = f"{GEMINI_BASE}/models?key={api_key}"
+    url = f"{GEMINI_BASE}/models"
     try:
-        data = _http_json(url, payload=None, timeout=20)
+        data = _http_json(url, payload=None, headers={"x-goog-api-key": api_key}, timeout=20)
     except Exception as exc:
         logger.warning("Failed to list Gemini models: %s", exc)
         return []
@@ -162,7 +171,7 @@ def _build_prompt(
 
 
 def _call_gemini_with_model(api_key: str, model: str, prompt: str) -> dict[str, Any]:
-    url = f"{GEMINI_BASE}/models/{model}:generateContent?key={api_key}"
+    url = f"{GEMINI_BASE}/models/{model}:generateContent"
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -176,7 +185,12 @@ def _call_gemini_with_model(api_key: str, model: str, prompt: str) -> dict[str, 
     last_err: Exception | None = None
     for attempt in range(1, 4):
         try:
-            resp = _http_json(url, payload=payload, timeout=120)
+            resp = _http_json(
+                url,
+                payload=payload,
+                headers={"x-goog-api-key": api_key},
+                timeout=120,
+            )
             candidates = resp.get("candidates") or []
             if not candidates:
                 raise RuntimeError(f"Empty candidates from {model}: {resp}")

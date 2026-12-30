@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -33,18 +34,30 @@ def resolve_site_url(explicit_url: str | None = None, date_str: str = "") -> str
 
 
 def _normalize_bark_endpoint(bark_url_or_key: str) -> tuple[str, str]:
-    """Accept either 'https://api.day.app/KEY/' or bare 'KEY', returning (push_endpoint, device_key)."""
-    raw = bark_url_or_key.strip().rstrip("/")
-    if not raw.startswith("http://") and not raw.startswith("https://"):
-        # Bare device key
-        return "https://api.day.app/push", raw
+    """Accept full URL, curl snippet, or bare key; return (push_endpoint, device_key)."""
+    raw = bark_url_or_key.strip()
+    # If user pasted an entire curl command from Bark app, extract the URL cleanly
+    url_match = re.search(r"https?://[^\s'\"`]+", raw)
+    if url_match:
+        raw = url_match.group(0).rstrip("/")
+    else:
+        raw = raw.rstrip("/")
 
-    parsed = urllib.parse.urlparse(raw)
-    path_parts = [p for p in parsed.path.split("/") if p]
-    if not path_parts:
-        raise ValueError("BARK_URL 缺少设备 Key，格式应类似 https://api.day.app/你的Key/")
-    device_key = path_parts[0]
-    endpoint = f"{parsed.scheme}://{parsed.netloc}/push"
+    if not raw.startswith("http://") and not raw.startswith("https://"):
+        device_key = raw
+        endpoint = "https://api.day.app/push"
+    else:
+        parsed = urllib.parse.urlparse(raw)
+        path_parts = [p for p in parsed.path.split("/") if p]
+        if not path_parts:
+            raise ValueError("BARK_URL 缺少设备 Key，格式应类似 https://api.day.app/你的Key/")
+        device_key = path_parts[0]
+        endpoint = f"{parsed.scheme}://{parsed.netloc}/push"
+
+    if device_key.upper() in ("YOUR_KEY", "YOUR_DEVICE_KEY", "KEY"):
+        raise ValueError(
+            "BARK_URL 中仍然是占位符 YOUR_KEY！请先在 iPhone 的 Bark App 中允许通知并点击「注册设备」，再复制生成后的真实链接。"
+        )
     return endpoint, device_key
 
 
