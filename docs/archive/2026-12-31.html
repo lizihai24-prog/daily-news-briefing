@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日早报" />
+  <meta name="theme-color" content="#FBF9F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
+  <meta name="briefing-date" content="2026-12-31" />
+  <title>每日早报 · 12月31日 周四</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="apple-touch-icon" href="../icon.svg" />
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFE7;
+      --text: #171717;
+      --text-secondary: #4B5563;
+      --text-muted: #78716C;
+      --border: #E7E1D6;
+      --header-bg: rgba(251, 249, 245, 0.86);
+      --pill-bg: #EFEAE0;
+      --pill-active-bg: #171717;
+      --pill-active-text: #FBF9F5;
+      --hl-bg: linear-gradient(145deg, #1A1D24 0%, #272B36 100%);
+      --hl-text: #F8F6F1;
+      --hl-muted: #B8BFC9;
+      --shadow: 0 2px 12px rgba(23, 23, 23, 0.045);
+      --font-scale: 1;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0F1115;
+      --surface: #171A21;
+      --surface-muted: #20242E;
+      --text: #ECEEF2;
+      --text-secondary: #B7C0CE;
+      --text-muted: #7E8898;
+      --border: #262B36;
+      --header-bg: rgba(15, 17, 21, 0.86);
+      --pill-bg: #1E222B;
+      --pill-active-bg: #ECEEF2;
+      --pill-active-text: #0F1115;
+      --hl-bg: linear-gradient(145deg, #1D2230 0%, #151923 100%);
+      --hl-text: #F3F5F8;
+      --hl-muted: #9AA5B8;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      padding: calc(18px + env(safe-area-inset-top)) 0 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .masthead-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-action, .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .masthead-title {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .masthead-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .editor-note {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.6;
+    }
+    .preview-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    :root[data-theme="dark"] .preview-banner {
+      background: #33270F;
+      color: #FCD34D;
+    }
+
+    /* Sticky Category Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .pill:active { transform: scale(0.96); }
+    .pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+    .pill-count {
+      font-size: 11px;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    /* Highlights Card */
+    .highlights-card {
+      margin: 18px 0 8px;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      box-shadow: var(--shadow);
+    }
+    .highlights-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .highlights-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #F59E0B;
+    }
+    .highlights-sub {
+      font-size: 12px;
+      color: var(--hl-muted);
+    }
+    .highlights-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .highlights-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.55;
+    }
+    .hl-num {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FBBF24;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Category Sections */
+    .cat-section {
+      margin-top: 26px;
+    }
+    .cat-section.hidden {
+      display: none;
+    }
+    .cat-header {
+      margin-bottom: 12px;
+      padding-left: 11px;
+      border-left: 3.5px solid var(--accent);
+    }
+    .cat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cat-emoji { font-size: 18px; }
+    .cat-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .cat-badge {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .cat-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* News Cards */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .news-card.is-read {
+      opacity: 0.56;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-index {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-right: 2px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+    .tag-foreign {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    :root[data-theme="dark"] .tag-foreign {
+      background: rgba(255, 255, 255, 0.08);
+      color: #93C5FD;
+    }
+    .read-toggle {
+      border: none;
+      background: transparent;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+    .check-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1.8px solid var(--border);
+      display: inline-block;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .news-card.is-read .check-dot {
+      background: #10B981;
+      border-color: #10B981;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+    }
+    .card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .card-summary {
+      margin: 0 0 12px;
+      font-size: calc(14.8px * var(--font-scale));
+      color: var(--text-secondary);
+      line-height: 1.72;
+      text-align: justify;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .source-name {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .read-more {
+      margin-left: auto;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+    }
+    .empty-cat {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Footer & Archive */
+    .footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .archive-strip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .archive-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .archive-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .archive-chip-active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+    }
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-bar">
+        <span class="brand-kicker">每日早报 · 早八点准时送达</span>
+        <div class="toolbar">
+          <button class="icon-btn" id="fontBtn" type="button" title="切换字号">字号+</button>
+          <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色">🌙</button>
+          <a class="top-action" href="../index.html">返回最新</a>
+        </div>
+      </div>
+      <h1 class="masthead-title">每日新闻早报 · 12月31日 周四</h1>
+      <div class="masthead-sub">
+        <span>覆盖 12月30日 及隔夜动态</span>
+        <span>·</span>
+        <span>从 215 篇中精选 29 条</span>
+        <span id="readProgress"></span>
+      </div>
+      <p class="editor-note">2026年终岁尾，全球局势在动荡中交织。美联储鹰派纪要压制股市，古巴危机引发地缘连锁反应，而AI领域的监管与技术突破正重塑未来。</p>
+      
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="新闻分类">
+    <div class="container">
+      <div class="pills" id="categoryPills">
+        <button class="pill active" data-cat="all" type="button">全部 <span class="pill-count">29</span></button><button class="pill" data-cat="china" type="button">🇨🇳 国内 <span class="pill-count">5</span></button><button class="pill" data-cat="world" type="button">🌍 国际 <span class="pill-count">5</span></button><button class="pill" data-cat="ai" type="button">🤖 AI 前沿 <span class="pill-count">8</span></button><button class="pill" data-cat="tech" type="button">💻 科技 <span class="pill-count">5</span></button><button class="pill" data-cat="finance" type="button">💹 财经外媒 <span class="pill-count">6</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+        <section class="highlights-card" aria-label="今日速览">
+          <div class="highlights-head">
+            <span class="highlights-kicker">今日核心速览</span>
+            <span class="highlights-sub">15 秒看懂重点</span>
+          </div>
+          <ol class="highlights-list">
+            <li><span class="hl-num">1</span><span>美联储12月纪要显示全体官员支持加息，暗示2027年紧缩政策仍将持续，美股应声下跌。</span></li>
+<li><span class="hl-num">2</span><span>古巴总统誓言绝不向美国屈服，金正恩称美袭古巴促使朝方部署更多导弹以强化核威慑。</span></li>
+<li><span class="hl-num">3</span><span>中国《人工智能法》草案提请初次审议，拟针对产业安全与创新进行专门立法，引导行业向善。</span></li>
+<li><span class="hl-num">4</span><span>谷歌Gemini模型核心代码遭黑客窃取，FBI已介入调查这起可能动摇AI竞争格局的重大事故。</span></li>
+          </ol>
+        </section>
+        
+    
+            <section class="cat-section" data-cat-section="china" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+              <div class="cat-header">
+                <div class="cat-title-row">
+                  <span class="cat-emoji">🇨🇳</span>
+                  <h2 class="cat-title">国内要闻</h2>
+                  <span class="cat-badge">5 条</span>
+                </div>
+                <p class="cat-desc">中国时政、宏观政策、经济数据与重要社会民生动态</p>
+              </div>
+              <div class="card-grid">
+                
+                <article class="news-card" data-article-id="CH019" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">01</span>
+                      
+                      <span class="tag">时政要闻</span><span class="tag">新年贺词</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="CH019">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFAyeUJKSWVCQ3lCV212Tk9rbmk1WUlORGN0VTZwWXhmc252Q0pDQmN1b040SkpGd0xzLU96X3U0VkJHT3NEN0ZEdmVKb0pMeER1SjJxeTVBUVlWdTc3T2RlSEtBOEZhNFdiVFFLZ3lXMA?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="CH019">国家主席习近平将发表二〇二七年新年贺词</a>
+                  </h3>
+                  <p class="card-summary">据新华社报道，国家主席习近平将于北京时间2026年12月31日晚发表二〇二七年新年贺词。作为每年的重要惯例，新年贺词将回顾过去一年中国在经济发展、社会治理及国际交往中的重大成就，并对新一年的国家愿景与奋斗目标进行展望。届时，中央广播电视总台及互联网主要新闻平台将进行现场直播。</p>
+                  <div class="card-meta">
+                    <span class="source-name">新华网</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 06:07</time>
+                    <a class="read-more" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFAyeUJKSWVCQ3lCV212Tk9rbmk1WUlORGN0VTZwWXhmc252Q0pDQmN1b040SkpGd0xzLU96X3U0VkJHT3NEN0ZEdmVKb0pMeER1SjJxeTVBUVlWdTc3T2RlSEtBOEZhNFdiVFFLZ3lXMA?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="CH019">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="CH036" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">02</span>
+                      
+                      <span class="tag">国家安全</span><span class="tag">法律法规</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="CH036">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.zaobao.com.sg/news/china/story20261230-10226861" target="_blank" rel="noopener noreferrer" data-read-link="CH036">中国公布反间谍法实施条例，AI与无人机犯罪被纳入监管</a>
+                  </h3>
+                  <p class="card-summary">中国国务院日前公布《中华人民共和国反间谍法实施条例》，自2027年2月1日起施行。新规细化了间谍行为的认定情形，首次明确将利用人工智能（AI）或无人驾驶航空器实施的危害国家安全行为纳入监管范畴。条例强调反间谍工作应坚持总体国家安全观，并授权相关部门对敌对组织成员采取必要的反制和限制措施。</p>
+                  <div class="card-meta">
+                    <span class="source-name">新华社</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 20:26</time>
+                    <a class="read-more" href="https://www.zaobao.com.sg/news/china/story20261230-10226861" target="_blank" rel="noopener noreferrer" data-read-link="CH036">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="CH040" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">03</span>
+                      
+                      <span class="tag">宏观经济</span><span class="tag">市场监管</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="CH040">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.zaobao.com.sg/news/china/story20261230-10226619" target="_blank" rel="noopener noreferrer" data-read-link="CH040">官媒解读最高领导人谈话：深入整治低价无序竞争乱象</a>
+                  </h3>
+                  <p class="card-summary">官媒近日对最高领导人关于“低价无序竞争”的表态进行了深度解读，强调“这个问题必须很好解决”。在中央经济工作会议中，针对部分行业内卷式竞争的治理已从“综合整治”升级为“深入整治”。此举释放了宏观政策将向提升发展质量、优化市场秩序转型的明确信号，旨在引导企业从价格战转向技术创新，实现高质量循环。</p>
+                  <div class="card-meta">
+                    <span class="source-name">侠客岛</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 19:16</time>
+                    <a class="read-more" href="https://www.zaobao.com.sg/news/china/story20261230-10226619" target="_blank" rel="noopener noreferrer" data-read-link="CH040">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="CH002" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">04</span>
+                      
+                      <span class="tag">中朝关系</span><span class="tag">地缘政治</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="CH002">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.zaobao.com.sg/news/china/story20261231-10227862" target="_blank" rel="noopener noreferrer" data-read-link="CH002">金正恩强调2027年要更加重视同中国的战略关系</a>
+                  </h3>
+                  <p class="card-summary">朝鲜领导人金正恩在最高人民会议上发表施政演说，强调2027年要更加重视同中国的关系，推动两国关系向更健康、发展的方向转变。他指出，巩固朝中友好关系是维护国际正义与世界和平的战略堡垒，也是朝鲜政府坚定不移的政策立场。此番表态显示出朝方在外交领域将继续深化与中方的战略协作，以应对外部环境的复杂挑战。</p>
+                  <div class="card-meta">
+                    <span class="source-name">联合早报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 07:55</time>
+                    <a class="read-more" href="https://www.zaobao.com.sg/news/china/story20261231-10227862" target="_blank" rel="noopener noreferrer" data-read-link="CH002">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="CH028" style="--accent:#C0392B;--accent-soft:#FDECEC;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">05</span>
+                      
+                      <span class="tag">民生经济</span><span class="tag">网约车监管</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="CH028">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.zaobao.com.sg/news/china/story20261230-10227415" target="_blank" rel="noopener noreferrer" data-read-link="CH028">经济学家周其仁评上海网约车新规：不应以行政管制替代市场弹性</a>
+                  </h3>
+                  <p class="card-summary">知名经济学家周其仁近日对上海网约车新规引发的“清退潮”表示不解，认为不应通过行政手段强行缩减市场规模。他指出，试图用行政管制替代市场弹性机制，可能会错失利用新技术改善传统出租车管理体制的机遇。周其仁呼吁政策制定应兼顾司机生计与市民出行需求，强调应通过公平竞争而非总量调控来优化城市服务。</p>
+                  <div class="card-meta">
+                    <span class="source-name">每日经济新闻</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 23:15</time>
+                    <a class="read-more" href="https://www.zaobao.com.sg/news/china/story20261230-10227415" target="_blank" rel="noopener noreferrer" data-read-link="CH028">原文 ↗</a>
+                  </div>
+                </article>
+                
+                
+              </div>
+            </section>
+            
+            <section class="cat-section" data-cat-section="world" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+              <div class="cat-header">
+                <div class="cat-title-row">
+                  <span class="cat-emoji">🌍</span>
+                  <h2 class="cat-title">国际局势</h2>
+                  <span class="cat-badge">5 条</span>
+                </div>
+                <p class="cat-desc">全球地缘政治、外交关系与重大国际突发事件</p>
+              </div>
+              <div class="card-grid">
+                
+                <article class="news-card" data-article-id="WO069" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">01</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">古巴危机</span><span class="tag">国际局势</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="WO069">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike" target="_blank" rel="noopener noreferrer" data-read-link="WO069">古巴总统誓言绝不投降，国际社会谴责美军空袭哈瓦那</a>
+                  </h3>
+                  <p class="card-summary">古巴总统迪亚斯-卡内尔在哈瓦那港遭美军空袭后发表强硬讲话，誓言古巴绝不会向“帝国”屈服。他批评特朗普政府的军事行动是“荒谬的挑衅”，并强调古巴不对美国构成任何威胁。目前，国际社会对美方的单边打击行动表示广泛谴责，担忧此举将引发加勒比地区乃至全球局势的剧烈动荡，进一步撕裂国际秩序。</p>
+                  <div class="card-meta">
+                    <span class="source-name">英国卫报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 03:22</time>
+                    <a class="read-more" href="https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike" target="_blank" rel="noopener noreferrer" data-read-link="WO069">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="WO046" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">02</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">俄乌局势</span><span class="tag">人道主义</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="WO046">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" data-read-link="WO046">俄乌第二次新年停火协议生效，为平民提供短暂喘息</a>
+                  </h3>
+                  <p class="card-summary">乌克兰与俄罗斯之间达成的第二次48小时新年停火协议于12月30日正式生效，预计将持续至2027年1月1日晚。尽管此前双方均发动了猛烈的空袭，但此次临时停火为饱受战火蹂躏的平民提供了短暂的人道主义喘息机会。国际社会正密切关注停火的落实情况，希望这一举措能为未来更持久的和平谈判创造一丝可能性。</p>
+                  <div class="card-meta">
+                    <span class="source-name">英国广播公司</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 05:03</time>
+                    <a class="read-more" href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer" data-read-link="WO046">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="WO058" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">03</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">朝鲜半岛</span><span class="tag">核威慑</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="WO058">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html" target="_blank" rel="noopener noreferrer" data-read-link="WO058">金正恩谴责美袭古巴，誓言朝鲜将部署更多远程导弹</a>
+                  </h3>
+                  <p class="card-summary">在美军空袭古巴后，朝鲜领导人金正恩发表讲话，谴责美方的“野蛮行径”，并表示这为朝鲜加强核武库提供了新的动力。金正恩誓言将部署更多远程导弹以应对美国的威胁，认为古巴局势证明了拥有强大自卫力量的必要性。此番表态加剧了半岛局势的紧张，也反映出美方军事行动正产生意想不到的地缘政治连锁反应。</p>
+                  <div class="card-meta">
+                    <span class="source-name">纽约时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 05:25</time>
+                    <a class="read-more" href="https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html" target="_blank" rel="noopener noreferrer" data-read-link="WO058">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="WO080" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">04</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">土美关系</span><span class="tag">军事外交</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="WO080">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html" target="_blank" rel="noopener noreferrer" data-read-link="WO080">土耳其彻底清除俄制导弹，力求重获美国F-35战机采购权</a>
+                  </h3>
+                  <p class="card-summary">土耳其政府近日宣布已彻底清除境内的俄制导弹系统，旨在扫清采购美国F-35隐形战斗机的最后障碍。此前，因土耳其坚持部署俄制S-400系统，美国曾长期禁止向其出售先进战机。这一外交立场的重大转变标志着土耳其正重新向北约核心军事体系靠拢，力求在复杂的地区局势中提升空军现代化水平，对地缘格局影响深远。</p>
+                  <div class="card-meta">
+                    <span class="source-name">纽约时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 03:59</time>
+                    <a class="read-more" href="https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html" target="_blank" rel="noopener noreferrer" data-read-link="WO080">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="WO065" style="--accent:#1D4ED8;--accent-soft:#EAF1FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">05</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">苏丹冲突</span><span class="tag">无人机战争</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="WO065">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss" target="_blank" rel="noopener noreferrer" data-read-link="WO065">苏丹指责埃塞俄比亚支持无人机袭击，东非局势趋紧</a>
+                  </h3>
+                  <p class="card-summary">苏丹外交部近日向联合国提交证据，指责埃塞俄比亚允许其领土被用于对苏丹发动无人机袭击。苏丹方面称，这些袭击严重威胁了其国家安全和边境稳定，并呼吁国际社会介入调查。埃塞俄比亚方面尚未对此作出正式回应。这一指控加剧了东非之角两个大国之间的紧张关系，也凸显了无人机技术在区域冲突中日益频繁的使用。</p>
+                  <div class="card-meta">
+                    <span class="source-name">半岛电视台</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 05:48</time>
+                    <a class="read-more" href="https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss" target="_blank" rel="noopener noreferrer" data-read-link="WO065">原文 ↗</a>
+                  </div>
+                </article>
+                
+                
+              </div>
+            </section>
+            
+            <section class="cat-section" data-cat-section="ai" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+              <div class="cat-header">
+                <div class="cat-title-row">
+                  <span class="cat-emoji">🤖</span>
+                  <h2 class="cat-title">AI 前沿</h2>
+                  <span class="cat-badge">8 条</span>
+                </div>
+                <p class="cat-desc">大模型发布、AI 智能体、算力芯片、开源生态、行业融资与监管重磅（加量精选）</p>
+              </div>
+              <div class="card-grid">
+                
+                <article class="news-card" data-article-id="AI082" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">01</span>
+                      
+                      <span class="tag">AI立法</span><span class="tag">行业监管</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI082">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBaOHo1M0JsTk04N21OeGY2ejl0NmZKeHJJekwyb1Job3hlNktfdUhsUzRjb1JpNGtNT3F3WXFjanlpZkJmNlVwNktNeERfLXdhaXlNQnFudVZ2NmoyUkJieV9uM3dOV1pKX1NXT09IRmlfTkIwNFE?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI082">中国人工智能法草案提请审议，开启专门立法进程</a>
+                  </h3>
+                  <p class="card-summary">12月30日，《人工智能法》草案提请十四届全国人大常委会初次审议。该草案旨在应对AI技术带来的安全挑战，同时促进产业创新，标志着中国正式开启AI领域的专门立法进程。立法将重点关注数据安全、算法透明度及责任划分，为2027年及未来的智能经济提供法律保障，确保技术发展在法治轨道上运行。</p>
+                  <div class="card-meta">
+                    <span class="source-name">央视新闻</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 07:29</time>
+                    <a class="read-more" href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBaOHo1M0JsTk04N21OeGY2ejl0NmZKeHJJekwyb1Job3hlNktfdUhsUzRjb1JpNGtNT3F3WXFjanlpZkJmNlVwNktNeERfLXdhaXlNQnFudVZ2NmoyUkJieV9uM3dOV1pKX1NXT09IRmlfTkIwNFE?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI082">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI097" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">02</span>
+                      
+                      <span class="tag">AI芯片</span><span class="tag">算力竞赛</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI097">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuRmpXWjNiWi1CMmQxQWlXcHNRQUZ1ZXR6bmRvY3NRdEdUdl9yb2pKMmYwOUpWYkpWbWlRUy1TVGpUM0ROMEZPSnVUSjhaZUpuZ3laWA?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI097">甲骨文与博通达成157亿美元融资，助力OpenAI定制芯片</a>
+                  </h3>
+                  <p class="card-summary">甲骨文（Oracle）与博通（Broadcom）已达成一项最高达157亿美元的融资安排，这笔资金将专门用于为OpenAI采购定制化的AI芯片。此举显示出云服务巨头正通过深度绑定底层算力资源来巩固其在生成式AI领域的竞争优势。随着大模型对算力需求的指数级增长，这种“金融+硬件+算法”的深度结盟正成为行业新常态。</p>
+                  <div class="card-meta">
+                    <span class="source-name">虎嗅网</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 20:54</time>
+                    <a class="read-more" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuRmpXWjNiWi1CMmQxQWlXcHNRQUZ1ZXR6bmRvY3NRdEdUdl9yb2pKMmYwOUpWYkpWbWlRUy1TVGpUM0ROMEZPSnVUSjhaZUpuZ3laWA?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI097">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI105" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">03</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">AI安全</span><span class="tag">谷歌</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI105">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer" data-read-link="AI105">谷歌Gemini核心代码遭黑客窃取，FBI介入调查重大泄密</a>
+                  </h3>
+                  <p class="card-summary">谷歌近日披露其云测试环境遭到黑客入侵，导致尚未正式发布的Gemini 4 Hydrogen和Carbon两个大模型的核心代码被盗。据《金融时报》报道，美国联邦调查局（FBI）已介入调查这起严重的网络安全事故。此次泄密事件不仅引发了外界对谷歌AI安全架构的质疑，也加剧了全球科技巨头对核心算法资产保护的焦虑。</p>
+                  <div class="card-meta">
+                    <span class="source-name">金融时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 22:28</time>
+                    <a class="read-more" href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer" data-read-link="AI105">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI116" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">04</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">多模态</span><span class="tag">通义千问</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI116">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener noreferrer" data-read-link="AI116">阿里发布Qwen-Image-3.5，支持百轮连续图像编辑</a>
+                  </h3>
+                  <p class="card-summary">阿里巴巴Qwen团队正式发布了新一代图像编辑模型Qwen-Image-3.5，该模型在单图编辑基准测试中表现优异。它支持多达10张参考图输入，并能进行超过100轮的连续图像编辑交互，极大地提升了AI在视觉创作中的实用性。目前该模型已通过API上线，每千次输出仅收费0.012美元，标志着多模态AI应用正进入高性价比落地阶段。</p>
+                  <div class="card-meta">
+                    <span class="source-name">AI开源前沿</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 18:43</time>
+                    <a class="read-more" href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank" rel="noopener noreferrer" data-read-link="AI116">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI124" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">05</span>
+                      
+                      <span class="tag">具身智能</span><span class="tag">小米</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI124">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer" data-read-link="AI124">小米发布通用机器人基座模型，主打真实场景开箱即用</a>
+                  </h3>
+                  <p class="card-summary">小米公司于12月30日发布了通用机器人基座模型Xiaomi-Robotics-2，宣称这是国内首个实现“真实场景开箱即用”的模型。该模型通过大规模真实世界数据训练，显著提升了机器人在复杂环境下的感知与执行能力。小米正致力于打通从算法到硬件的全链路，推动具身智能从实验室走向家庭和工厂，加速通用机器人的商业化进程。</p>
+                  <div class="card-meta">
+                    <span class="source-name">量子位</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 15:52</time>
+                    <a class="read-more" href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer" data-read-link="AI124">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI114" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">06</span>
+                      
+                      <span class="tag">人形机器人</span><span class="tag">智能制造</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI114">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener noreferrer" data-read-link="AI114">元点机器人达成5000台量产交付，开放消费级人形工厂</a>
+                  </h3>
+                  <p class="card-summary">苏州乐享科技旗下的元点机器人近日宣布，其M1消费级人形机器人成功达成全球首个5000台量产下线交付。公司同时开放了全球首个消费级人形机器人量产工厂，展示了高度自动化的组装线。这一里程碑事件标志着人形机器人正从昂贵的科研原型转变为可规模化生产的消费电子产品，预示着2027年将成为具身智能走进大众生活的关键年份。</p>
+                  <div class="card-meta">
+                    <span class="source-name">量子位</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 18:13</time>
+                    <a class="read-more" href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noopener noreferrer" data-read-link="AI114">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI129" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">07</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">英伟达</span><span class="tag">出口管制</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI129">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI129">英伟达内部检查员遭贿赂，25亿美元芯片疑违规流入中国</a>
+                  </h3>
+                  <p class="card-summary">一项最新的法律诉讼指控称，走私者通过贿赂英伟达内部检查员，成功绕过出口管制，将价值约25亿美元的先进AI芯片运往中国。该诉讼详细描述了走私网络如何利用虚假终端用户和中转站进行操作。这一丑闻暴露了全球半导体供应链监管的巨大漏洞，可能引发美国政府对芯片巨头实施更严格的内部合规审查和更严厉的出口禁令。</p>
+                  <div class="card-meta">
+                    <span class="source-name">全球AI聚合</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 03:42</time>
+                    <a class="read-more" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE43ZU1GdTVNdExZTjVDbkEycndxTEtJamR2T3l5UnhSNWY2V1VoTFdOZkdSMUhUaE1WbXo2b25SZlo2TWZMUlJxaEpKZDBFQzRNdThHLUFhYlRURldaRDIzTEo4VUhGZk4xR1lOWHFIMTg5NXJmOENVTXVmaW5HUQ?oc=5" target="_blank" rel="noopener noreferrer" data-read-link="AI129">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="AI103" style="--accent:#7C3AED;--accent-soft:#F3E8FF;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">08</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">开源生态</span><span class="tag">AI编程</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="AI103">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener noreferrer" data-read-link="AI103">谷歌云开源SpannerCG，提升AI编程智能体效率</a>
+                  </h3>
+                  <p class="card-summary">谷歌云宣布开源其代码图谱工具SpannerCG，旨在提升AI编程智能体（Coding Agents）的效率。该工具允许AI通过模型上下文协议（MCP）直接查询代码逻辑结构，而非传统的全文搜索，据称可减少高达50%的Token消耗。此举是谷歌构建AI开发者生态的重要一步，旨在通过开源底层基础设施来吸引更多开发者使用其云端AI服务。</p>
+                  <div class="card-meta">
+                    <span class="source-name">AI开源前沿</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 02:15</time>
+                    <a class="read-more" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener noreferrer" data-read-link="AI103">原文 ↗</a>
+                  </div>
+                </article>
+                
+                
+              </div>
+            </section>
+            
+            <section class="cat-section" data-cat-section="tech" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+              <div class="cat-header">
+                <div class="cat-title-row">
+                  <span class="cat-emoji">💻</span>
+                  <h2 class="cat-title">科技动态</h2>
+                  <span class="cat-badge">5 条</span>
+                </div>
+                <p class="cat-desc">全球科技巨头、半导体硬件、互联网平台与消费电子</p>
+              </div>
+              <div class="card-grid">
+                
+                <article class="news-card" data-article-id="TE132" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">01</span>
+                      
+                      <span class="tag">法律维权</span><span class="tag">小米汽车</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="TE132">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.ithome.com/1/050/079.htm" target="_blank" rel="noopener noreferrer" data-read-link="TE132">小米汽车名誉维权案二审维持原判，涉事博主被判刑20个月</a>
+                  </h3>
+                  <p class="card-summary">北京司法机关近日对百万粉丝汽车博主高某损害小米汽车名誉案作出二审判决，维持有期徒刑一年八个月并处罚金十万元的原判。该案源于高某此前发布的“小米SU7与极氪007对撞”视频，视频被指通过事先拆除电瓶等手段伪造测试结果。此判决释放了严厉打击自媒体恶意造谣、维护公平竞争市场秩序的强烈信号。</p>
+                  <div class="card-meta">
+                    <span class="source-name">IT之家</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 08:01</time>
+                    <a class="read-more" href="https://www.ithome.com/1/050/079.htm" target="_blank" rel="noopener noreferrer" data-read-link="TE132">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="TE141" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">02</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">科技监管</span><span class="tag">预测市场</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="TE141">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.theverge.com/news/1063637/death-bets-prediction-market-law" target="_blank" rel="noopener noreferrer" data-read-link="TE141">特朗普签署预测市场新禁令，严禁对战争与死亡进行博弈</a>
+                  </h3>
+                  <p class="card-summary">特朗普总统于周二晚签署新立法，扩大了对预测市场（如Kalshi和Polymarket）的监管禁令，明确禁止涉及战争、死亡等违背公众利益的合约交易。此前，这类平台因允许用户对地缘政治冲突结果进行博弈而引发巨大伦理争议。新法案强化了商品期货交易委员会（CFTC）的执法权，旨在防止金融投机行为对公共安全产生负面诱导。</p>
+                  <div class="card-meta">
+                    <span class="source-name">前沿科技网</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 02:25</time>
+                    <a class="read-more" href="https://www.theverge.com/news/1063637/death-bets-prediction-market-law" target="_blank" rel="noopener noreferrer" data-read-link="TE141">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="TE137" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">03</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">社交媒体</span><span class="tag">青少年保护</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="TE137">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.nytimes.com/2026/12/30/technology/snapchat-child-safety-claims-penalties.html" target="_blank" rel="noopener noreferrer" data-read-link="TE137">Snap支付3.5亿美元和解成瘾诉讼，将限制青少年使用时长</a>
+                  </h3>
+                  <p class="card-summary">社交媒体平台Snapchat的母公司Snap已同意支付3.5亿美元，以和解美国多州发起的青少年社交成瘾诉讼。作为协议的一部分，Snap承诺将对青少年用户实施每日90分钟的时间限制，并增加夜间使用限制及算法推荐控制。这一裁决被视为科技巨头在保护未成年人心理健康方面的一次重大妥协，可能引发行业监管连锁反应。</p>
+                  <div class="card-meta">
+                    <span class="source-name">纽约时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 03:02</time>
+                    <a class="read-more" href="https://www.nytimes.com/2026/12/30/technology/snapchat-child-safety-claims-penalties.html" target="_blank" rel="noopener noreferrer" data-read-link="TE137">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="TE150" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">04</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">英伟达</span><span class="tag">公司治理</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="TE150">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html" target="_blank" rel="noopener noreferrer" data-read-link="TE150">英伟达CEO黄仁勋陷入个人危机，丑闻或影响公司治理</a>
+                  </h3>
+                  <p class="card-summary">英伟达首席执行官黄仁勋近日陷入严重的个人声誉与公司治理危机。据《纽约时报》报道，调查人员在追踪芯片走私案时，意外发现黄仁勋与涉案公司Megaspeed的高管存在不正当关系，这一丑闻正引发公司股价动荡及董事会的紧急审查。作为全球AI算力的领军人物，黄仁勋的个人危机不仅威胁到其职业生涯，也让英伟达面临巨大的不确定性。</p>
+                  <div class="card-meta">
+                    <span class="source-name">纽约时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 18:18</time>
+                    <a class="read-more" href="https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html" target="_blank" rel="noopener noreferrer" data-read-link="TE150">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="TE162" style="--accent:#0284C7;--accent-soft:#E0F2FE;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">05</span>
+                      
+                      <span class="tag">苹果</span><span class="tag">iPhone 18</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="TE162">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.ithome.com/1/050/074.htm" target="_blank" rel="noopener noreferrer" data-read-link="TE162">iPhone 18相机按钮或简化，苹果拟移除滑动触控功能</a>
+                  </h3>
+                  <p class="card-summary">开发者在iOS 27.4测试版代码中发现，苹果正计划简化iPhone 18系列的相机控制按钮，可能会移除现有的滑动触控功能，仅保留压力感应按压。系统逻辑显示，未来第三方应用需先检测硬件是否支持触控才能启用相关控件。这一“做减法”的改动反映了苹果在追求极致工业设计与用户交互直觉之间的权衡，旨在降低误触率并提升拍摄体验。</p>
+                  <div class="card-meta">
+                    <span class="source-name">IT之家</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 07:34</time>
+                    <a class="read-more" href="https://www.ithome.com/1/050/074.htm" target="_blank" rel="noopener noreferrer" data-read-link="TE162">原文 ↗</a>
+                  </div>
+                </article>
+                
+                
+              </div>
+            </section>
+            
+            <section class="cat-section" data-cat-section="finance" style="--accent:#047857;--accent-soft:#E6F7F0;">
+              <div class="cat-header">
+                <div class="cat-title-row">
+                  <span class="cat-emoji">💹</span>
+                  <h2 class="cat-title">全球财经</h2>
+                  <span class="cat-badge">6 条</span>
+                </div>
+                <p class="cat-desc">宏观经济、央行利率、全球股市债市、大宗商品与企业财报（权威外媒全中文编译）</p>
+              </div>
+              <div class="card-grid">
+                
+                <article class="news-card" data-article-id="FI185" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">01</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">美联储</span><span class="tag">货币政策</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI185">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike" target="_blank" rel="noopener noreferrer" data-read-link="FI185">美联储12月纪要：全体官员支持加息，2027年紧缩持续</a>
+                  </h3>
+                  <p class="card-summary">美联储周三公布的12月会议纪要显示，全体官员一致支持当月的加息决定，并认为在基准预测情形下，2027年有必要进一步提高利率。纪要反映出决策者对通胀压力的持续担忧，部分官员甚至对更大幅度的加息持开放态度。受此鹰派信号影响，美股三大股指连续第三个交易日收跌，市场对明年的降息预期显著降温。</p>
+                  <div class="card-meta">
+                    <span class="source-name">彭博社</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 03:00</time>
+                    <a class="read-more" href="https://www.bloomberg.com/news/articles/2026-12-30/fed-minutes-show-all-officials-supported-december-rate-hike" target="_blank" rel="noopener noreferrer" data-read-link="FI185">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="FI206" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">02</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">奢侈品</span><span class="tag">开云集团</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI206">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.ft.com/content/8110d108-6e20-4e38-9283-b09c7b2e0463?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer" data-read-link="FI206">开云集团CEO为不当言论道歉，曾称高端客户为“奶牛”</a>
+                  </h3>
+                  <p class="card-summary">奢侈品巨头开云集团（Kering）首席执行官卢卡·德·梅奥近日为其在内部会议上的不当言论公开道歉。此前流出的录音显示，他将古驰（Gucci）的高端客户形容为“待宰的奶牛”，并称员工状态“消沉”。这一言论引发了品牌形象危机和市场震荡。德·梅奥表示这些话被断章取义，并重申集团正致力于通过战略调整重振品牌活力。</p>
+                  <div class="card-meta">
+                    <span class="source-name">金融时报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-30 23:36</time>
+                    <a class="read-more" href="https://www.ft.com/content/8110d108-6e20-4e38-9283-b09c7b2e0463?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer" data-read-link="FI206">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="FI174" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">03</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">原油市场</span><span class="tag">大宗商品</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI174">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises" target="_blank" rel="noopener noreferrer" data-read-link="FI174">油价创五年最大年涨幅，2027年市场面临过剩挑战</a>
+                  </h3>
+                  <p class="card-summary">随着2026年国际油价创下五年来最大年度涨幅，彭博社分析指出，2027年的原油市场将面临供应过剩与地缘动荡的双重挑战。尽管伊朗冲突曾引发供应担忧，但随着非欧佩克国家产量增加，市场正积聚过剩压力。交易员们正密切关注全球经济增速放缓对需求端的抑制作用，预计2027年油价波动将更加剧烈，焦点将转向份额争夺。</p>
+                  <div class="card-meta">
+                    <span class="source-name">彭博社</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 07:01</time>
+                    <a class="read-more" href="https://www.bloomberg.com/news/articles/2026-12-30/oil-market-braces-for-2027-surplus-after-a-year-beset-by-crises" target="_blank" rel="noopener noreferrer" data-read-link="FI174">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="FI191" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">04</span>
+                      
+                      <span class="tag">中国股市</span><span class="tag">央企改革</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI191">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.ftchinese.com/story/99138595-84df-4b82-b554-cc23ed59dfda" target="_blank" rel="noopener noreferrer" data-read-link="FI191">中国央企被赋予“稳市”新契约，监管逻辑转向制度化</a>
+                  </h3>
+                  <p class="card-summary">2026年岁末，中国监管层通过一系列政策组合拳，明确了央企在资本市场中扮演“稳市”角色的新契约。与以往阶段性的行政救市不同，此次改革旨在建立制度化、常态化的内在稳定机制，通过鼓励央企增持、回购及优化分红政策来增强市场韧性。这一逻辑跃迁标志着中国股市监管正从应急管理转向长效治理，为2027年市场提供坚实底座。</p>
+                  <div class="card-meta">
+                    <span class="source-name">金融时报中文</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 00:00</time>
+                    <a class="read-more" href="https://www.ftchinese.com/story/99138595-84df-4b82-b554-cc23ed59dfda" target="_blank" rel="noopener noreferrer" data-read-link="FI191">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="FI205" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">05</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">国防科技</span><span class="tag">Palantir</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI205">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer" data-read-link="FI205">Palantir国防AI收入激增，2027年有望翻倍至20亿美元</a>
+                  </h3>
+                  <p class="card-summary">分析师指出，大数据分析巨头Palantir正持续深化与美国国防部的合作，其Mavin AI战场管理系统的年化收入已突破10亿美元。预计到2027年，该公司来自五角大楼的AI相关收入有望翻倍至20亿美元。随着全球地缘政治紧张局势加剧，AI在军事决策中的地位日益凸显，Palantir凭借其技术壁垒正成为这一高增长赛道的受益者。</p>
+                  <div class="card-meta">
+                    <span class="source-name">市场观察</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 04:11</time>
+                    <a class="read-more" href="https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer" data-read-link="FI205">原文 ↗</a>
+                  </div>
+                </article>
+                
+                <article class="news-card" data-article-id="FI198" style="--accent:#047857;--accent-soft:#E6F7F0;">
+                  <div class="card-top">
+                    <div class="card-tags">
+                      <span class="card-index">06</span>
+                      <span class="tag tag-foreign">外媒</span>
+                      <span class="tag">IPO</span><span class="tag">可穿戴设备</span>
+                    </div>
+                    <button class="read-toggle" type="button" title="标记已读" aria-label="标记已读" data-read-btn="FI198">
+                      <span class="check-dot"></span>
+                    </button>
+                  </div>
+                  <h3 class="card-title">
+                    <a href="https://www.wsj.com/business/oura-removes-pricing-size-from-ipo-filing-2b14c0cc?mod=rss_markets_main" target="_blank" rel="noopener noreferrer" data-read-link="FI198">智能戒指厂商Oura修改IPO文件，移除定价信息应对波动</a>
+                  </h3>
+                  <p class="card-summary">智能戒指厂商Oura在最新的IPO申请文件中移除了具体的定价和发行规模信息，引发市场对其估值的重新评估。此前该公司曾计划融资22亿美元，目标估值约156亿美元。在当前全球科技股波动加剧、投资者对高估值企业持谨慎态度的背景下，Oura的这一举动被视为灵活应对市场环境的策略。其上市进程将成为2027年IPO市场的风向标。</p>
+                  <div class="card-meta">
+                    <span class="source-name">华尔街日报</span>
+                    <span class="meta-dot">·</span>
+                    <time class="pub-time">12-31 02:39</time>
+                    <a class="read-more" href="https://www.wsj.com/business/oura-removes-pricing-size-from-ipo-filing-2b14c0cc?mod=rss_markets_main" target="_blank" rel="noopener noreferrer" data-read-link="FI198">原文 ↗</a>
+                  </div>
+                </article>
+                
+                
+              </div>
+            </section>
+            
+
+    <footer class="footer">
+      <div class="archive-strip-title">
+        <span>📅 最近往期早报</span>
+        <a href="index.html" style="color:var(--text-secondary);font-weight:600;">查看全部 →</a>
+      </div>
+      <div class="archive-chips">
+        <a class="archive-chip archive-chip-active" href="2026-12-31.html">12月31日 周四</a><a class="archive-chip" href="2026-12-30.html">12月30日 周三</a>
+      </div>
+      <div class="footer-meta">
+        <span>生成时间：2026-12-31 08:07 北京时间 · 编译引擎：AI 智能全中文编译</span>
+        <span>自动抓取国内与全球主流媒体（彭博社 / 金融时报 / 华尔街日报 / 路透社 / 量子位 / 中新网等）并全中文编译整理</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const ISSUE_KEY = "briefing_read_" + "2026-12-31";
+
+      // 1. Theme toggle (respects system default)
+      const savedTheme = localStorage.getItem("briefing_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const btn = document.getElementById("themeBtn");
+        if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      document.getElementById("themeBtn")?.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("briefing_theme", next);
+        applyTheme(next);
+      });
+
+      // 2. Font size toggle (1.0 -> 1.12 -> 1.24 -> 1.0)
+      const scales = [1, 1.12, 1.22];
+      let scaleIdx = Number(localStorage.getItem("briefing_font_idx") || 0) % scales.length;
+      function applyScale() {
+        root.style.setProperty("--font-scale", String(scales[scaleIdx]));
+        const btn = document.getElementById("fontBtn");
+        if (btn) btn.textContent = scaleIdx === 0 ? "字号+" : (scaleIdx === 1 ? "大字" : "标准");
+      }
+      applyScale();
+      document.getElementById("fontBtn")?.addEventListener("click", () => {
+        scaleIdx = (scaleIdx + 1) % scales.length;
+        localStorage.setItem("briefing_font_idx", String(scaleIdx));
+        applyScale();
+      });
+
+      // 3. Category filtering
+      const pills = document.querySelectorAll("#categoryPills .pill");
+      const sections = document.querySelectorAll("[data-cat-section]");
+      const hlCard = document.querySelector(".highlights-card");
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const target = pill.getAttribute("data-cat");
+          pills.forEach((p) => p.classList.toggle("active", p === pill));
+          sections.forEach((sec) => {
+            const match = target === "all" || sec.getAttribute("data-cat-section") === target;
+            sec.classList.toggle("hidden", !match);
+          });
+          if (hlCard) hlCard.style.display = target === "all" ? "" : "none";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // 4. Read status tracking
+      let readSet = new Set();
+      try {
+        readSet = new Set(JSON.parse(localStorage.getItem(ISSUE_KEY) || "[]"));
+      } catch (e) {}
+
+      const totalCards = document.querySelectorAll(".news-card").length;
+      function syncReadUI() {
+        document.querySelectorAll(".news-card").forEach((card) => {
+          const id = card.getAttribute("data-article-id");
+          card.classList.toggle("is-read", readSet.has(id));
+        });
+        const prog = document.getElementById("readProgress");
+        if (prog && totalCards > 0) {
+          prog.textContent = readSet.size > 0 ? `· 已读 ${readSet.size}/${totalCards}` : "";
+        }
+      }
+      function saveRead() {
+        localStorage.setItem(ISSUE_KEY, JSON.stringify(Array.from(readSet)));
+        syncReadUI();
+      }
+      document.querySelectorAll("[data-read-link]").forEach((el) => {
+        el.addEventListener("click", () => {
+          readSet.add(el.getAttribute("data-read-link"));
+          saveRead();
+        });
+      });
+      document.querySelectorAll("[data-read-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-read-btn");
+          if (readSet.has(id)) readSet.delete(id);
+          else readSet.add(id);
+          saveRead();
+        });
+      });
+      syncReadUI();
+    })();
+  </script>
+</body>
+</html>
