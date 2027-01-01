@@ -32,9 +32,9 @@ def _esc(val: Any) -> str:
 
 
 def _format_short_time(published_at: str) -> str:
-    # "2026-12-30 07:15" -> "12-30 07:15"
+    # Keep full YYYY-MM-DD HH:MM so year rollovers (e.g. 2026-12-31 vs 2027-01-01) stay unambiguous
     if len(published_at) >= 16:
-        return published_at[5:16]
+        return published_at[:16]
     return published_at
 
 

@@ -15,13 +15,52 @@ import xml.etree.ElementTree as ET
 import zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, asdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
 
 BJT = timezone(timedelta(hours=8))
+
+# Self-media / content-farm portals on Google News frequently re-upload old viral
+# articles/videos with fresh crawl dates (especially on holidays / New Year).
+DEFAULT_BLOCKED_AGGREGATOR_SOURCES = {
+    "新浪网",
+    "新浪新闻",
+    "新浪看点",
+    "搜狐",
+    "搜狐网",
+    "搜狐新闻",
+    "网易",
+    "网易新闻",
+    "网易订阅",
+    "百家号",
+    "腾讯网",
+    "腾讯新闻",
+    "一点资讯",
+    "今日头条",
+    "小红书",
+    "抖音",
+    "哔哩哔哩",
+}
+
+MONTH_MAP = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4,
+    "may": 5, "jun": 6, "jul": 7, "aug": 8,
+    "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+URL_YMD_SEP_RE = re.compile(r"(?<!\d)(20[1-3]\d)[/-](0?[1-9]|1[0-2])[/-](0?[1-9]|[12]\d|3[01])(?!\d)")
+URL_YMD_WORD_RE = re.compile(
+    r"(?<!\d)(20[1-3]\d)/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/(0?[1-9]|[12]\d|3[01])(?:/|$)",
+    re.IGNORECASE,
+)
+URL_YMD_COMPACT_RE = re.compile(
+    r"(?:story|article|news|/a/|/t|[_/-])(20[1-3]\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?=\D|\d{6,}|$)",
+    re.IGNORECASE,
+)
+URL_YM_RE = re.compile(r"/(20[1-3]\d)/(0[1-9]|1[0-2])/")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -173,6 +212,51 @@ def _parse_xml_resilient(xml_text: str) -> ET.Element:
         return ET.fromstring(fixed)
 
 
+def _extract_url_date(url: str) -> tuple[date | None, bool]:
+    """Extract an embedded publication date from a URL.
+
+    Returns (date_obj, is_month_only). If no valid date is found, returns (None, False).
+    """
+    for pattern, kind in (
+        (URL_YMD_SEP_RE, "ymd"),
+        (URL_YMD_WORD_RE, "word"),
+        (URL_YMD_COMPACT_RE, "ymd"),
+    ):
+        m = pattern.search(url)
+        if not m:
+            continue
+        try:
+            y = int(m.group(1))
+            mo = MONTH_MAP[m.group(2).lower()] if kind == "word" else int(m.group(2))
+            da = int(m.group(3))
+            return date(y, mo, da), False
+        except ValueError:
+            continue
+
+    m_ym = URL_YM_RE.search(url)
+    if m_ym:
+        try:
+            return date(int(m_ym.group(1)), int(m_ym.group(2)), 1), True
+        except ValueError:
+            pass
+    return None, False
+
+
+def _is_stale_url(url: str, now_dt: datetime, max_age_days: int = 5) -> bool:
+    """Reject articles whose URL itself embeds a date significantly older than today."""
+    url_date, is_month_only = _extract_url_date(url)
+    if url_date is None:
+        return False
+    today = now_dt.date()
+    if is_month_only:
+        # Reject if URL month is older than the previous calendar month (> ~45 days old)
+        first_of_this_month = date(today.year, today.month, 1)
+        prev_month_anchor = first_of_this_month - timedelta(days=1)
+        first_of_prev_month = date(prev_month_anchor.year, prev_month_anchor.month, 1)
+        return url_date < first_of_prev_month
+    return url_date < (today - timedelta(days=max_age_days))
+
+
 def _fetch_single_feed(
     category_id: str,
     feed: dict[str, Any],
@@ -184,6 +268,13 @@ def _fetch_single_feed(
     source_name = feed["name"]
     lang = feed.get("lang", "en")
     max_items = int(feed.get("max_items", 15))
+    is_google_news = "news.google.com" in url
+    extra_blocked = {s.strip().lower() for s in (feed.get("exclude_sources") or []) if str(s).strip()}
+    blocked_sources = (
+        {s.lower() for s in DEFAULT_BLOCKED_AGGREGATOR_SOURCES} | extra_blocked
+        if is_google_news
+        else extra_blocked
+    )
 
     req = urllib.request.Request(
         url,
@@ -224,13 +315,28 @@ def _fetch_single_feed(
 
         # Google News titles often end with " - Publisher"; keep publisher clean
         actual_source = source_name
-        if "news.google.com" in url and " - " in title:
+        raw_publisher = ""
+        if is_google_news and " - " in title:
             parts = title.rsplit(" - ", 1)
             if len(parts[1]) <= 30:
                 title = parts[0].strip()
+                raw_publisher = parts[1].strip()
                 # Only adopt publisher suffix for Chinese Google News feeds so labels stay Chinese
-                if lang == "zh" and any("\u4e00" <= ch <= "\u9fff" for ch in parts[1]):
-                    actual_source = parts[1].strip()
+                if lang == "zh" and any("\u4e00" <= ch <= "\u9fff" for ch in raw_publisher):
+                    actual_source = raw_publisher
+
+        # Drop self-media / content-farm reposts that frequently recycle old news
+        if (
+            actual_source.lower() in blocked_sources
+            or (raw_publisher and raw_publisher.lower() in blocked_sources)
+        ):
+            logger.debug("Filtered low-trust repost source [%s]: %s", actual_source, title[:40])
+            continue
+
+        # Hard-reject articles whose URL embeds an old date (e.g. last year's Jan 1)
+        if _is_stale_url(link, now_dt):
+            logger.debug("Filtered stale URL date [%s]: %s (%s)", actual_source, title[:40], link)
+            continue
 
         raw_desc = _child_text(entry, ("description", "summary", "content", "encoded"))
         summary = _clean_text(raw_desc, max_len=360)
@@ -238,15 +344,14 @@ def _fetch_single_feed(
         if summary and summary.lower().startswith(title.lower()[:40]) and len(summary) < len(title) + 35:
             summary = ""
 
+        # Strict timestamp verification: never fabricate current time for undated entries
         date_str = _child_text(entry, ("pubdate", "published", "updated", "date"))
         dt = _parse_datetime(date_str)
-        if dt is not None:
-            # Skip articles older than the window (allow 2h clock skew into future)
-            if dt < cutoff_dt or dt > now_dt + timedelta(hours=2):
-                continue
-        else:
-            # No timestamp available; keep conservatively with current time
-            dt = now_dt
+        if dt is None:
+            logger.debug("Skipped undated entry [%s]: %s", actual_source, title[:40])
+            continue
+        if dt < cutoff_dt or dt > now_dt + timedelta(hours=2):
+            continue
 
         articles.append(
             RawArticle(
@@ -353,7 +458,7 @@ def fetch_all_news(
             seen_urls.add(norm_url)
             seen_titles.add(norm_t)
             per_source_count[art.source] = per_source_count.get(art.source, 0) + 1
-            art.id = f"{cid[:2].upper()}{global_counter:03d}"
+            art.id = f"N{global_counter:03d}"
             global_counter += 1
             unique.append(art)
             if len(unique) >= cat_cap:
